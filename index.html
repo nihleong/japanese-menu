@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#BC002D">
+<meta name="color-scheme" content="light only">
+<title>食 Menu Master — Japanese</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#BC002D;
+  --red2:#960024;
+  --red-soft:#FFF2F4;
+  --red-mid:#F7C8D0;
+  --white:#FFFFFF;
+  --ink:#1C1C1E;
+  --ink2:#3A3A3C;
+  --ink3:#6C6C70;
+  --bg:#FFFFFF;
+  --bg2:#F9F9F9;
+  --bg3:#F2F2F2;
+  --bdr:rgba(0,0,0,0.08);
+  --bdr-red:rgba(188,0,45,0.18);
+  --shd:0 1px 6px rgba(0,0,0,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--white);color:var(--ink);font-family:'Noto Sans JP',sans-serif}
+
+/* ── HEADER ── */
+header{background:var(--red);flex-shrink:0}
+.header-inner{max-width:900px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.hl{display:flex;align-items:center;gap:10px}
+.logo-circle{width:38px;height:38px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ht-title{font-family:'Noto Serif JP',serif;font-size:15px;font-weight:600;color:var(--white);letter-spacing:.04em}
+.ht-sub{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.12em;text-transform:uppercase;margin-top:1px}
+.streak-badge{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 11px;color:var(--white);font-size:12px}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:2px solid var(--red);display:flex;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:11px 18px;border:none;background:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:var(--ink3);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .18s;white-space:nowrap}
+.nav-btn.active{color:var(--red);border-bottom-color:var(--red);font-weight:500}
+.nav-btn:hover{color:var(--red)}
+
+/* ── LAYOUT ── */
+#app{display:flex;flex-direction:column;height:100%}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page{display:none;max-width:900px;margin:0 auto;padding:1.2rem 1rem 4rem}
+.page.active{display:block}
+
+/* ── SHARED ── */
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:1.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--bdr)}
+.sh h2{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:600;color:var(--ink)}
+.orn{color:var(--red);font-size:13px;opacity:.6}
+.card{background:var(--white);border:1px solid var(--bdr);border-top:3px solid var(--red);border-radius:2px;padding:1.4rem;margin-bottom:1rem;box-shadow:var(--shd)}
+
+/* ── QUIZ ── */
+.quiz-char{font-family:'Noto Serif JP',serif;font-size:96px;color:var(--ink);text-align:center;line-height:1;margin:.3rem 0 .2rem;cursor:pointer;transition:transform .12s;display:inline-block;user-select:none}
+.quiz-char:hover{transform:scale(1.05)}
+.quiz-rom{font-size:16px;color:var(--red);text-align:center;margin-bottom:.3rem;letter-spacing:.06em;font-weight:300}
+.quiz-prompt{font-size:11px;color:var(--ink3);text-align:center;margin-bottom:1rem;letter-spacing:.05em;text-transform:uppercase}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:13px 10px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-size:13px;transition:all .18s;text-align:center;color:var(--ink)}
+.qopt:hover{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.qopt.ok{border-color:#2e7d32;background:#f1f8f1;color:#1b5e20}
+.qopt.no{border-color:var(--red);background:var(--red-soft);color:var(--red2)}
+.qfb{text-align:center;font-size:13px;min-height:20px;margin-top:.8rem}
+.quiz-score-row{display:flex;justify-content:center;gap:28px;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--bdr)}
+.qscore-item{text-align:center}
+.qscore-num{font-family:'Noto Serif JP',serif;font-size:28px;font-weight:600;line-height:1}
+.qscore-num.c{color:#2e7d32}
+.qscore-num.w{color:var(--red)}
+.qscore-lbl{font-size:10px;color:var(--ink3);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
+.quiz-spk{background:var(--red);color:var(--white);border:none;border-radius:2px;padding:8px 20px;font-size:12px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-top:.8rem;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+.quiz-spk:hover{background:var(--red2)}
+.quiz-mode-toggle{display:flex;gap:6px;margin-bottom:1rem}
+.qmode{flex:1;padding:8px;background:var(--bg2);border:1px solid var(--bdr);border-radius:2px;cursor:pointer;font-size:11px;color:var(--ink3);font-family:'Noto Sans JP',sans-serif;text-align:center;transition:all .18s}
+.qmode.on{background:var(--red);color:var(--white);border-color:var(--red);font-weight:500}
+
+/* ── MENU ── */
+.menu-search-wrap{position:relative;margin-bottom:1rem}
+.menu-search{width:100%;padding:9px 14px;border:none;border-bottom:2px solid var(--red);background:var(--bg2);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--ink);outline:none}
+.menu-search:focus{background:var(--white);border-bottom-color:var(--red2)}
+.menu-search::placeholder{color:var(--ink3)}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.ctab{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;color:var(--ink2);transition:all .18s;font-weight:500}
+.ctab.on,.ctab:hover{background:var(--red);color:var(--white);border-color:var(--red)}
+.menu-count{font-size:11px;color:var(--ink3);margin-bottom:.7rem}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px}
+.mi{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:11px 13px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:11px;border-left:3px solid transparent}
+.mi:hover{border-left-color:var(--red);background:var(--red-soft)}
+.mchar{font-family:'Noto Serif JP',serif;font-size:24px;color:var(--ink);min-width:38px;text-align:center;line-height:1.2;flex-shrink:0}
+.minfo{flex:1;min-width:0}
+.mrom{font-size:11px;color:var(--red);font-weight:500;margin-bottom:1px}
+.men{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:2px}
+.mdesc{font-size:10px;color:var(--ink3);line-height:1.35}
+.mtag{display:inline-block;font-size:9px;padding:2px 6px;border-radius:2px;margin-top:2px;font-weight:500;letter-spacing:.03em}
+.tv{background:#eef7ee;color:#2e7d32;border:1px solid #b2dfb3}
+.th{background:var(--red-soft);color:var(--red2);border:1px solid var(--red-mid)}
+.tp{background:#fffde7;color:#7a5a00;border:1px solid #ffe082}
+.ts{background:#e8f1fb;color:#1a3d8a;border:1px solid #9ab4e8}
+.mspk{background:none;border:1px solid var(--bdr);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--red);flex-shrink:0;transition:all .18s}
+.mspk:hover{background:var(--red);color:var(--white)}
+
+/* ── PHRASES ── */
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.ptab{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;color:var(--ink2);transition:all .18s;font-weight:500}
+.ptab.on,.ptab:hover{background:var(--red);color:var(--white);border-color:var(--red)}
+.plist{display:flex;flex-direction:column;gap:5px}
+.pcard{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:12px 14px;display:flex;align-items:center;gap:12px;transition:all .18s;border-left:3px solid transparent}
+.pcard:hover{border-left-color:var(--red);background:var(--red-soft)}
+.pcn{font-family:'Noto Serif JP',serif;font-size:16px;min-width:155px;color:var(--ink);line-height:1.45;cursor:pointer}
+.pdet{flex:1;min-width:0}
+.prom{font-size:11px;color:var(--red);margin-bottom:2px;font-weight:500}
+.pen{font-size:12px;color:var(--ink2)}
+.pspk{background:none;border:1px solid var(--bdr);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--red);flex-shrink:0;transition:all .18s}
+.pspk:hover{background:var(--red);color:var(--white)}
+
+/* ── PROGRESS ── */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:1.4rem}
+.scard{background:var(--white);border:1px solid var(--bdr);border-top:3px solid var(--red);border-radius:2px;padding:14px;text-align:center}
+.snum{font-family:'Noto Serif JP',serif;font-size:34px;font-weight:600;color:var(--red);line-height:1}
+.slbl{font-size:10px;color:var(--ink3);margin-top:5px;text-transform:uppercase;letter-spacing:.08em}
+.prog-bar-wrap{margin-bottom:.9rem}
+.prog-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-bottom:4px}
+.prog-bar-track{background:var(--bg3);height:5px;border-radius:2px;overflow:hidden}
+.prog-bar-fill{height:100%;background:var(--red);border-radius:2px;transition:width .4s}
+.reset-btn{background:none;border:1px solid var(--bdr);border-radius:2px;padding:9px 18px;cursor:pointer;color:var(--ink3);font-family:'Noto Sans JP',sans-serif;font-size:12px;margin-top:.5rem}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--white);padding:9px 18px;border-radius:2px;font-size:13px;transition:transform .25s;z-index:999;white-space:nowrap;pointer-events:none;border-left:3px solid var(--red)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:500px){.quiz-char{font-size:76px}.mgrid{grid-template-columns:1fr}.qopts{grid-template-columns:1fr}.pcn{min-width:110px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="hl">
+      <div class="logo-circle">🍣</div>
+      <div>
+        <div class="ht-title">食 Menu Master</div>
+        <div class="ht-sub">Japanese Restaurant Guide</div>
+      </div>
+    </div>
+    <div class="streak-badge">🔥 <span id="sc">0</span> day streak</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn active" onclick="tab('menu',this)">🍜 Menu</button>
+  <button class="nav-btn" onclick="tab('phrases',this)">💬 Phrases</button>
+  <button class="nav-btn" onclick="tab('quiz',this)">🧠 Quiz</button>
+  <button class="nav-btn" onclick="tab('progress',this)">📊 Progress</button>
+</nav>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- QUIZ -->
+  <div class="page" id="page-quiz">
+    <div class="card">
+      <div class="quiz-mode-toggle">
+        <button class="qmode on" id="qm-meaning" onclick="setQuizMode('meaning',this)">Japanese → English</button>
+        <button class="qmode" id="qm-reading" onclick="setQuizMode('reading',this)">English → Japanese</button>
+        <button class="qmode" id="qm-listen" onclick="setQuizMode('listen',this)">🔊 Listen &amp; Choose</button>
+      </div>
+      <div style="text-align:center">
+        <div class="quiz-char" id="qChar" onclick="spkQuiz()">食</div>
+        <div class="quiz-rom" id="qRom"></div>
+        <div class="quiz-prompt" id="qPrompt">What does this mean?</div>
+      </div>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb"></div>
+      <div style="text-align:center">
+        <button class="quiz-spk" id="qSpkBtn" onclick="spkQuiz()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          Hear pronunciation
+        </button>
+      </div>
+      <div class="quiz-score-row">
+        <div class="qscore-item"><div class="qscore-num c" id="qCorrect">0</div><div class="qscore-lbl">Correct</div></div>
+        <div class="qscore-item" style="display:flex;align-items:center;font-size:20px;color:var(--ink3)">/</div>
+        <div class="qscore-item"><div class="qscore-num" style="color:var(--ink2)" id="qTotal">0</div><div class="qscore-lbl">Total</div></div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--ink3);text-align:center">Tap a card to hear the pronunciation at any time</p>
+  </div>
+
+  <!-- MENU -->
+  <div class="page active" id="page-menu">
+    <input class="menu-search" id="menuSearch" type="text" placeholder="Search in Japanese, romaji or English…" oninput="filterMenu()">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="menu-count" id="menuCount"></div>
+    <div class="mgrid" id="menuGrid"></div>
+  </div>
+
+  <!-- PHRASES -->
+  <div class="page" id="page-phrases">
+    <div class="ptabs" id="phraseTabs"></div>
+    <div class="plist" id="phraseList"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="page" id="page-progress">
+    <div class="sh"><span class="orn">❖</span><h2>Your Progress</h2></div>
+    <div class="sgrid">
+      <div class="scard"><div class="snum" id="pDays">0</div><div class="slbl">Days Active</div></div>
+      <div class="scard"><div class="snum" id="pStreak">0</div><div class="slbl">Day Streak</div></div>
+      <div class="scard"><div class="snum" id="pAcc">—</div><div class="slbl">Quiz Accuracy</div></div>
+      <div class="scard"><div class="snum" id="pSeen">0</div><div class="slbl">Words Heard</div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-label"><span>Menu words explored</span><span id="pMenuFrac">0/0</span></div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" id="pMenuBar" style="width:0%"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-label"><span>Phrases explored</span><span id="pPhrFrac">0/0</span></div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" id="pPhrBar" style="width:0%"></div></div>
+    </div>
+    <button class="reset-btn" onclick="confirmReset()">Reset Progress</button>
+  </div>
+
+</div><!-- /content -->
+</div><!-- /app -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+// MENU DATA — 120+ items across 9 categories
+// ═══════════════════════════════════════
+const MENU = [
+  {cat:'🍣 Sushi & Sashimi', items:[
+    {ch:'にぎり寿司',rom:'nigiri-zushi',en:'Nigiri sushi',desc:'Hand-pressed rice with fish on top'},
+    {ch:'刺身',rom:'sashimi',en:'Sashimi',desc:'Fresh raw fish slices, no rice'},
+    {ch:'手巻き寿司',rom:'temaki-zushi',en:'Hand roll',desc:'Cone-shaped seaweed roll'},
+    {ch:'巻き寿司',rom:'maki-zushi',en:'Maki roll',desc:'Rice and filling rolled in nori'},
+    {ch:'まぐろ',rom:'maguro',en:'Tuna',desc:'Red tuna — the classic sushi topping',tag:'ts'},
+    {ch:'サーモン',rom:'sāmon',en:'Salmon',desc:'Rich, fatty salmon sushi or sashimi',tag:'ts'},
+    {ch:'はまち',rom:'hamachi',en:'Yellowtail',desc:'Buttery, mild flavour',tag:'ts'},
+    {ch:'えび',rom:'ebi',en:'Shrimp',desc:'Cooked or raw prawn nigiri',tag:'ts'},
+    {ch:'うに',rom:'uni',en:'Sea urchin',desc:'Creamy, briny roe — a delicacy',tag:'ts'},
+    {ch:'いくら',rom:'ikura',en:'Salmon roe',desc:'Orange fish eggs, slightly salty',tag:'ts'},
+    {ch:'たこ',rom:'tako',en:'Octopus',desc:'Sliced cooked octopus, chewy',tag:'ts'},
+    {ch:'いか',rom:'ika',en:'Squid',desc:'Smooth, mild white flesh',tag:'ts'},
+    {ch:'あなご',rom:'anago',en:'Sea eel',desc:'Braised saltwater eel, sweet glaze',tag:'ts'},
+    {ch:'うなぎ',rom:'unagi',en:'Freshwater eel',desc:'Grilled with sweet tare sauce',tag:'ts'},
+    {ch:'たまご',rom:'tamago',en:'Egg omelette',desc:'Sweet rolled omelette on rice'},
+    {ch:'盛り合わせ',rom:'moriawase',en:'Assorted platter',desc:'Chef\'s selection of the day'},
+    {ch:'おまかせ',rom:'omakase',en:'Chef\'s choice',desc:'Trust the chef completely'},
+  ]},
+  {cat:'🍜 Ramen & Noodles', items:[
+    {ch:'ラーメン',rom:'rāmen',en:'Ramen',desc:'Wheat noodles in flavourful broth'},
+    {ch:'豚骨ラーメン',rom:'tonkotsu rāmen',en:'Tonkotsu ramen',desc:'Milky pork bone broth, Fukuoka style',tag:'tp'},
+    {ch:'醤油ラーメン',rom:'shōyu rāmen',en:'Soy sauce ramen',desc:'Clear soy broth, Tokyo style'},
+    {ch:'味噌ラーメン',rom:'miso rāmen',en:'Miso ramen',desc:'Rich miso-based broth, Sapporo style'},
+    {ch:'塩ラーメン',rom:'shio rāmen',en:'Salt ramen',desc:'Light clear broth, cleanest flavour'},
+    {ch:'つけめん',rom:'tsukemen',en:'Dipping ramen',desc:'Noodles dipped in concentrated broth'},
+    {ch:'うどん',rom:'udon',en:'Udon noodles',desc:'Thick white wheat noodles'},
+    {ch:'かけうどん',rom:'kake udon',en:'Plain udon in broth',desc:'Udon in dashi broth with spring onion'},
+    {ch:'天ぷらうどん',rom:'tenpura udon',en:'Tempura udon',desc:'Udon with crispy prawn tempura'},
+    {ch:'そば',rom:'soba',en:'Soba noodles',desc:'Thin buckwheat noodles'},
+    {ch:'ざるそば',rom:'zaru soba',en:'Cold soba',desc:'Chilled soba with dipping sauce'},
+    {ch:'かけそば',rom:'kake soba',en:'Soba in hot broth',desc:'Hot soba in light dashi broth'},
+    {ch:'焼きそば',rom:'yakisoba',en:'Fried noodles',desc:'Stir-fried noodles with pork and veg'},
+    {ch:'冷やし中華',rom:'hiyashi chūka',en:'Cold ramen salad',desc:'Chilled noodles with colourful toppings',tag:'tp'},
+    {ch:'替え玉',rom:'kaedama',en:'Extra noodles',desc:'Extra noodle portion for the same bowl'},
+    {ch:'チャーシュー',rom:'chāshū',en:'Chashu pork',desc:'Braised pork belly ramen topping'},
+    {ch:'味玉',rom:'ajitama',en:'Seasoned soft egg',desc:'Soy-marinated half-boiled egg'},
+  ]},
+  {cat:'🍱 Rice & Donburi', items:[
+    {ch:'白飯',rom:'hakumai / gohan',en:'Steamed white rice',desc:'Plain steamed Japanese short-grain rice'},
+    {ch:'おにぎり',rom:'onigiri',en:'Rice ball',desc:'Triangular rice ball wrapped in nori'},
+    {ch:'丼',rom:'don',en:'Rice bowl',desc:'Deep bowl of rice with toppings'},
+    {ch:'牛丼',rom:'gyūdon',en:'Beef rice bowl',desc:'Sweet soy beef and onion over rice',tag:'tp'},
+    {ch:'親子丼',rom:'oyakodon',en:'Chicken & egg bowl',desc:'Chicken and egg in dashi soy over rice',tag:'tp'},
+    {ch:'カツ丼',rom:'katsudon',en:'Pork cutlet bowl',desc:'Crispy tonkatsu and egg over rice',tag:'tp'},
+    {ch:'天丼',rom:'tendon',en:'Tempura rice bowl',desc:'Prawn tempura over rice with tare sauce',tag:'tp'},
+    {ch:'鉄火丼',rom:'tekkādon',en:'Tuna sashimi bowl',desc:'Raw tuna slices over seasoned rice',tag:'ts'},
+    {ch:'海鮮丼',rom:'kaisen-don',en:'Seafood rice bowl',desc:'Assorted fresh sashimi over rice',tag:'ts'},
+    {ch:'うな丼',rom:'una-don',en:'Eel rice bowl',desc:'Grilled eel with sweet tare over rice'},
+    {ch:'チャーハン',rom:'chāhan',en:'Fried rice',desc:'Wok-fried rice with egg and vegetables'},
+    {ch:'炊き込みご飯',rom:'takikomi gohan',en:'Seasoned mixed rice',desc:'Rice cooked with dashi and toppings'},
+    {ch:'定食',rom:'teishoku',en:'Set meal',desc:'Main dish + rice + miso soup + pickles'},
+    {ch:'大盛り',rom:'ōmori',en:'Large portion',desc:'Request for a larger serving'},
+    {ch:'並盛り',rom:'namimori',en:'Regular portion',desc:'Standard size serving'},
+  ]},
+  {cat:'🔥 Hot Dishes', items:[
+    {ch:'天ぷら',rom:'tenpura',en:'Tempura',desc:'Lightly battered deep-fried seafood & veg',tag:'tp'},
+    {ch:'焼き鳥',rom:'yakitori',en:'Grilled chicken skewers',desc:'Chicken on skewers grilled over charcoal',tag:'tp'},
+    {ch:'唐揚げ',rom:'karaage',en:'Japanese fried chicken',desc:'Soy-ginger marinated crispy fried chicken',tag:'tp'},
+    {ch:'とんかつ',rom:'tonkatsu',en:'Pork cutlet',desc:'Breaded deep-fried pork loin or fillet',tag:'tp'},
+    {ch:'エビフライ',rom:'ebi furai',en:'Deep-fried prawn',desc:'Breaded and fried prawn'},
+    {ch:'コロッケ',rom:'korokke',en:'Croquette',desc:'Breaded fried potato and mince patty'},
+    {ch:'餃子',rom:'gyōza',en:'Gyoza dumplings',desc:'Pan-fried pork & cabbage dumplings',tag:'tp'},
+    {ch:'肉じゃが',rom:'nikujaga',en:'Meat & potato stew',desc:'Sweet soy beef and potato — Japanese comfort food'},
+    {ch:'生姜焼き',rom:'shōgayaki',en:'Ginger pork',desc:'Thinly sliced pork in ginger soy sauce'},
+    {ch:'ハンバーグ',rom:'hanbāgu',en:'Japanese hamburger steak',desc:'Juicy minced beef patty with demi-glace'},
+    {ch:'焼き魚',rom:'yakizakana',en:'Grilled fish',desc:'Salt-grilled whole fish or fillet'},
+    {ch:'鮭の塩焼き',rom:'sake no shioyaki',en:'Salt-grilled salmon',desc:'Salmon fillet grilled with salt'},
+    {ch:'サバの塩焼き',rom:'saba no shioyaki',en:'Salt-grilled mackerel',desc:'Mackerel — bold flavour, omega-3 rich'},
+    {ch:'茄子の味噌炒め',rom:'nasu no miso itame',en:'Miso eggplant stir-fry',desc:'Eggplant in sweet miso sauce',tag:'tv'},
+    {ch:'麻婆豆腐',rom:'mābō dōfu',en:'Mapo tofu',desc:'Silky tofu in spicy miso sauce',tag:'th'},
+    {ch:'回鍋肉',rom:'hoikōrō',en:'Twice-cooked pork',desc:'Pork belly stir-fried with cabbage and miso'},
+  ]},
+  {cat:'🍲 Hot Pot & Soups', items:[
+    {ch:'すき焼き',rom:'sukiyaki',en:'Sukiyaki hot pot',desc:'Wagyu in sweet soy broth, dipped in raw egg',tag:'tp'},
+    {ch:'しゃぶしゃぶ',rom:'shabu-shabu',en:'Shabu-shabu',desc:'Swish wagyu in clear broth, ponzu or sesame',tag:'tp'},
+    {ch:'おでん',rom:'oden',en:'Oden stew',desc:'Simmered daikon, fish cakes, konjac in light broth',tag:'tp'},
+    {ch:'もつ鍋',rom:'motsu nabe',en:'Offal hot pot',desc:'Pork or beef offal in miso or soy broth'},
+    {ch:'味噌汁',rom:'misoshiru',en:'Miso soup',desc:'Fermented soybean broth with tofu and seaweed',tag:'tp'},
+    {ch:'豚汁',rom:'tonjiru',en:'Pork miso soup',desc:'Hearty miso soup with pork and root vegetables'},
+    {ch:'潮汁',rom:'ushiojiru',en:'Clear seafood soup',desc:'Delicate clear broth with clam or prawn'},
+    {ch:'茶碗蒸し',rom:'chawanmushi',en:'Steamed egg custard',desc:'Silky savoury egg custard with mushroom and prawn'},
+  ]},
+  {cat:'🥗 Sides & Appetisers', items:[
+    {ch:'枝豆',rom:'edamame',en:'Edamame beans',desc:'Salted steamed soybean pods',tag:'tv'},
+    {ch:'漬物',rom:'tsukemono',en:'Japanese pickles',desc:'Pickled daikon, cucumber, plum etc.',tag:'tv'},
+    {ch:'冷奴',rom:'hiyayakko',en:'Cold tofu',desc:'Silken tofu with ginger, soy and katsuobushi'},
+    {ch:'揚げ出し豆腐',rom:'agedashi dōfu',en:'Fried tofu in broth',desc:'Lightly battered tofu in dashi broth'},
+    {ch:'たこわさ',rom:'takowasa',en:'Octopus with wasabi',desc:'Raw octopus marinated in wasabi — izakaya classic'},
+    {ch:'だし巻き卵',rom:'dashimaki tamago',en:'Rolled omelette',desc:'Soft rolled egg with dashi flavour'},
+    {ch:'ポテトサラダ',rom:'poteto sarada',en:'Japanese potato salad',desc:'Creamy potato salad with cucumber and carrot'},
+    {ch:'シーザーサラダ',rom:'shīzā sarada',en:'Caesar salad',desc:'Crispy romaine, dressing, croutons'},
+    {ch:'ほうれん草のおひたし',rom:'hōrensō no ohitashi',en:'Spinach in dashi soy',desc:'Blanched spinach seasoned with dashi soy',tag:'tv'},
+    {ch:'ひじきの煮物',rom:'hijiki no nimono',en:'Simmered hijiki seaweed',desc:'Sweet soy simmered black seaweed with tofu',tag:'tv'},
+    {ch:'韓国海苔',rom:'kankoku nori',en:'Korean seasoned seaweed',desc:'Crispy sesame oil seasoned nori sheets'},
+  ]},
+  {cat:'🍡 Desserts', items:[
+    {ch:'抹茶アイス',rom:'matcha aisu',en:'Matcha ice cream',desc:'Bitter-sweet green tea ice cream',tag:'tp'},
+    {ch:'どら焼き',rom:'dorayaki',en:'Dorayaki',desc:'Two pancakes sandwiching sweet red bean paste'},
+    {ch:'たいやき',rom:'taiyaki',en:'Taiyaki fish cake',desc:'Fish-shaped waffle with sweet red bean filling'},
+    {ch:'わらびもち',rom:'warabimochi',en:'Warabimochi',desc:'Jelly mochi dusted with roasted soybean flour'},
+    {ch:'ぜんざい',rom:'zenzai',en:'Sweet red bean soup',desc:'Warm sweet azuki beans with mochi'},
+    {ch:'プリン',rom:'purin',en:'Japanese custard pudding',desc:'Smooth egg custard with caramel sauce'},
+    {ch:'チーズケーキ',rom:'chīzukēki',en:'Japanese cheesecake',desc:'Light and fluffy soufflé-style cheesecake'},
+    {ch:'パフェ',rom:'pafe',en:'Parfait',desc:'Layered ice cream, fruit, cereal in a tall glass'},
+    {ch:'あんみつ',rom:'anmitsu',en:'Anmitsu',desc:'Agar jelly with sweet bean paste, fruit and syrup'},
+    {ch:'大福',rom:'daifuku',en:'Daifuku mochi',desc:'Soft rice cake stuffed with sweet red bean paste'},
+  ]},
+  {cat:'🍵 Drinks', items:[
+    {ch:'お茶',rom:'ocha',en:'Green tea',desc:'Hot green tea, usually served free',tag:'tp'},
+    {ch:'抹茶',rom:'matcha',en:'Matcha',desc:'Powdered green tea whisked in hot water'},
+    {ch:'煎茶',rom:'sencha',en:'Sencha green tea',desc:'Standard Japanese loose-leaf green tea'},
+    {ch:'ほうじ茶',rom:'hōjicha',en:'Roasted green tea',desc:'Nutty, low-caffeine roasted tea'},
+    {ch:'麦茶',rom:'mugicha',en:'Barley tea',desc:'Roasted barley, served cold in summer'},
+    {ch:'日本酒',rom:'nihonshu',en:'Sake',desc:'Japanese rice wine — hot or cold',tag:'tp'},
+    {ch:'冷や',rom:'hiya',en:'Cold sake',desc:'Sake served at room temperature or chilled'},
+    {ch:'熱燗',rom:'atsukan',en:'Hot sake',desc:'Sake warmed to about 50°C'},
+    {ch:'焼酎',rom:'shōchū',en:'Shochu',desc:'Distilled spirit from sweet potato or barley'},
+    {ch:'梅酒',rom:'umeshu',en:'Plum wine',desc:'Sweet plum liqueur — good on the rocks'},
+    {ch:'ビール',rom:'bīru',en:'Beer',desc:'Japanese beer — Sapporo, Kirin, Asahi, Suntory'},
+    {ch:'生ビール',rom:'nama bīru',en:'Draft beer',desc:'Freshly tapped beer from the tap'},
+    {ch:'ハイボール',rom:'haibōru',en:'Highball',desc:'Japanese whisky and soda — very popular'},
+    {ch:'レモンサワー',rom:'remon sāwā',en:'Lemon sour',desc:'Shōchū, soda and lemon — izakaya staple'},
+    {ch:'コーラ',rom:'kōra',en:'Cola',desc:'Soft drink'},
+    {ch:'水',rom:'mizu',en:'Water',desc:'Still water, usually free at restaurants'},
+    {ch:'炭酸水',rom:'tansansui',en:'Sparkling water',desc:'Carbonated mineral water'},
+  ]},
+  {cat:'🌶️ Condiments & Flavours', items:[
+    {ch:'醤油',rom:'shōyu',en:'Soy sauce',desc:'The essential Japanese condiment'},
+    {ch:'味噌',rom:'miso',en:'Miso paste',desc:'Fermented soybean paste — white, red or blended'},
+    {ch:'わさび',rom:'wasabi',en:'Wasabi',desc:'Green Japanese horseradish paste — very hot'},
+    {ch:'しょうが',rom:'shōga',en:'Pickled ginger',desc:'Thin pink ginger slices served with sushi'},
+    {ch:'ぽん酢',rom:'ponzu',en:'Ponzu sauce',desc:'Citrus soy dipping sauce for hot pot'},
+    {ch:'ごまだれ',rom:'goma dare',en:'Sesame sauce',desc:'Creamy sesame dipping sauce for shabu-shabu'},
+    {ch:'七味唐辛子',rom:'shichimi tōgarashi',en:'Seven-spice chilli',desc:'Blend of chilli, sesame, citrus peel etc.'},
+    {ch:'一味唐辛子',rom:'ichimi tōgarashi',en:'Red chilli powder',desc:'Pure ground red chilli pepper'},
+    {ch:'柚子こしょう',rom:'yuzu koshō',en:'Yuzu pepper paste',desc:'Fragrant citrus and green chilli paste'},
+    {ch:'みりん',rom:'mirin',en:'Sweet rice wine',desc:'Sweet cooking sake used to add gloss and sweetness'},
+    {ch:'だし',rom:'dashi',en:'Dashi stock',desc:'Umami base stock from kombu kelp and bonito'},
+    {ch:'マヨネーズ',rom:'mayonēzu',en:'Japanese mayo',desc:'Richer and tangier than Western mayo — Kewpie brand'},
+  ]},
+];
+
+// ═══════════════════════════════════════
+// PHRASES DATA — 100+ phrases across 9 categories
+// ═══════════════════════════════════════
+const PHRASES = {
+'🙏 Greetings':[
+  {jp:'こんにちは',rom:'Konnichiwa',en:'Hello / Good afternoon'},
+  {jp:'こんばんは',rom:'Konbanwa',en:'Good evening'},
+  {jp:'おはようございます',rom:'Ohayō gozaimasu',en:'Good morning'},
+  {jp:'ありがとうございます',rom:'Arigatō gozaimasu',en:'Thank you very much'},
+  {jp:'どうも',rom:'Dōmo',en:'Thanks / Hi (casual)'},
+  {jp:'すみません',rom:'Sumimasen',en:'Excuse me / Sorry'},
+  {jp:'いらっしゃいませ',rom:'Irasshaimase',en:'Welcome! (said by staff when you enter)'},
+  {jp:'いただきます',rom:'Itadakimasu',en:'Let\'s eat — said before a meal'},
+  {jp:'ごちそうさまでした',rom:'Gochisōsama deshita',en:'Thank you for the meal — said after eating'},
+  {jp:'よろしくお願いします',rom:'Yoroshiku onegaishimasu',en:'Please treat me well / Nice to meet you'},
+],
+'🪑 Arriving & Seating':[
+  {jp:'何名様ですか？',rom:'Nanmei-sama desu ka?',en:'How many in your party? (staff asks you)'},
+  {jp:'一人です',rom:'Hitori desu',en:'Just one person'},
+  {jp:'二人です',rom:'Futari desu',en:'Two people'},
+  {jp:'三人です',rom:'San-nin desu',en:'Three people'},
+  {jp:'四人です',rom:'Yo-nin desu',en:'Four people'},
+  {jp:'予約しています',rom:'Yoyaku shite imasu',en:'I have a reservation'},
+  {jp:'予約していません',rom:'Yoyaku shite imasen',en:'I don\'t have a reservation'},
+  {jp:'席はありますか？',rom:'Seki wa arimasu ka?',en:'Do you have a table available?'},
+  {jp:'禁煙席をお願いします',rom:'Kin\'en seki o onegaishimasu',en:'A non-smoking table please'},
+  {jp:'窓際の席をお願いします',rom:'Madogiwa no seki o onegaishimasu',en:'A table by the window please'},
+  {jp:'メニューをください',rom:'Menyū o kudasai',en:'The menu please'},
+  {jp:'英語のメニューはありますか？',rom:'Eigo no menyū wa arimasu ka?',en:'Do you have an English menu?'},
+  {jp:'何時まで営業していますか？',rom:'Nanji made eigyō shite imasu ka?',en:'What time do you close?'},
+],
+'📋 Ordering':[
+  {jp:'〜をください',rom:'〜 o kudasai',en:'Please give me 〜 (most useful phrase)'},
+  {jp:'〜をひとつ',rom:'〜 o hitotsu',en:'One 〜 please'},
+  {jp:'〜をふたつ',rom:'〜 o futatsu',en:'Two 〜 please'},
+  {jp:'〜をみっつ',rom:'〜 o mittsu',en:'Three 〜 please'},
+  {jp:'これをください',rom:'Kore o kudasai',en:'This one please (pointing)'},
+  {jp:'同じものをください',rom:'Onaji mono o kudasai',en:'The same thing please'},
+  {jp:'おすすめは何ですか？',rom:'Osusume wa nan desu ka?',en:'What do you recommend?'},
+  {jp:'今日のおすすめは？',rom:'Kyō no osusume wa?',en:'What\'s today\'s special?'},
+  {jp:'これは何ですか？',rom:'Kore wa nan desu ka?',en:'What is this?'},
+  {jp:'まだ決まっていません',rom:'Mada kimatte imasen',en:'I haven\'t decided yet'},
+  {jp:'少し待ってください',rom:'Sukoshi matte kudasai',en:'Please wait a moment'},
+  {jp:'もう一度お願いします',rom:'Mō ichido onegaishimasu',en:'Once more please'},
+  {jp:'お持ち帰りにできますか？',rom:'Omochi kaeri ni dekimasu ka?',en:'Can I take this away?'},
+  {jp:'これじゃないです',rom:'Kore ja nai desu',en:'This isn\'t what I ordered'},
+  {jp:'追加注文できますか？',rom:'Tsuika chūmon dekimasu ka?',en:'Can I order more?'},
+],
+'🌶️ Dietary & Allergies':[
+  {jp:'辛くしないでください',rom:'Karakushina ide kudasai',en:'Please don\'t make it spicy'},
+  {jp:'少し辛めにしてください',rom:'Sukoshi karame ni shite kudasai',en:'Please make it a little spicy'},
+  {jp:'ベジタリアンです',rom:'Bejitarian desu',en:'I\'m vegetarian'},
+  {jp:'ビーガンです',rom:'Bīgan desu',en:'I\'m vegan'},
+  {jp:'肉は食べません',rom:'Niku wa tabemasen',en:'I don\'t eat meat'},
+  {jp:'豚肉は食べません',rom:'Butaniku wa tabemasen',en:'I don\'t eat pork'},
+  {jp:'牛肉は食べません',rom:'Gyūniku wa tabemasen',en:'I don\'t eat beef'},
+  {jp:'魚介類アレルギーがあります',rom:'Gyokairui arerugī ga arimasu',en:'I have a seafood allergy'},
+  {jp:'卵アレルギーがあります',rom:'Tamago arerugī ga arimasu',en:'I have an egg allergy'},
+  {jp:'ナッツアレルギーがあります',rom:'Nattsu arerugī ga arimasu',en:'I have a nut allergy'},
+  {jp:'〜は入っていますか？',rom:'〜 wa haitte imasu ka?',en:'Does this contain 〜?'},
+  {jp:'グルテンフリーですか？',rom:'Guruten furī desu ka?',en:'Is this gluten-free?'},
+  {jp:'塩分を控えめにしてください',rom:'Enbun o hikaeme ni shite kudasai',en:'Less salt please'},
+  {jp:'〜なしでお願いします',rom:'〜 nashi de onegaishimasu',en:'Without 〜 please'},
+],
+'🚻 During the Meal':[
+  {jp:'お手洗いはどこですか？',rom:'Otearai wa doko desu ka?',en:'Where is the toilet?'},
+  {jp:'おはしをください',rom:'Ohashi o kudasai',en:'Chopsticks please'},
+  {jp:'フォークをください',rom:'Fōku o kudasai',en:'A fork please'},
+  {jp:'スプーンをください',rom:'Supūn o kudasai',en:'A spoon please'},
+  {jp:'お水をください',rom:'Omizu o kudasai',en:'Water please'},
+  {jp:'お冷をください',rom:'Ohiya o kudasai',en:'Cold water please (restaurant term)'},
+  {jp:'おしぼりをください',rom:'Oshibori o kudasai',en:'A wet towel please'},
+  {jp:'お皿を替えてください',rom:'Osara o kaete kudasai',en:'Please change my plate'},
+  {jp:'おかわりをください',rom:'Okawari o kudasai',en:'A refill please / One more please'},
+  {jp:'ナプキンをください',rom:'Napukin o kudasai',en:'A napkin please'},
+  {jp:'ゆっくりでいいです',rom:'Yukkuri de ii desu',en:'No rush, take your time'},
+  {jp:'これはおいしいです',rom:'Kore wa oishii desu',en:'This is delicious'},
+],
+'💳 Paying':[
+  {jp:'お会計をお願いします',rom:'Okaikei o onegaishimasu',en:'The bill please'},
+  {jp:'いくらですか？',rom:'Ikura desu ka?',en:'How much is it?'},
+  {jp:'クレジットカードは使えますか？',rom:'Kurejitto kādo wa tsukaemasu ka?',en:'Do you accept credit cards?'},
+  {jp:'交通系ICカードは使えますか？',rom:'Kōtsū-kei IC kādo wa tsukaemasu ka?',en:'Can I pay with a transit IC card?'},
+  {jp:'現金のみですか？',rom:'Genkin nomi desu ka?',en:'Cash only?'},
+  {jp:'一緒にお願いします',rom:'Issho ni onegaishimasu',en:'All together please'},
+  {jp:'別々にお願いします',rom:'Betsubetsu ni onegaishimasu',en:'Separately please'},
+  {jp:'領収書をください',rom:'Ryōshūsho o kudasai',en:'A receipt please'},
+  {jp:'私がおごります',rom:'Watashi ga ogorimasu',en:'It\'s my treat'},
+  {jp:'割り勘にしましょう',rom:'Warikan ni shimashō',en:'Let\'s split the bill'},
+  {jp:'サービス料は含まれていますか？',rom:'Sābisu-ryō wa fukumarete imasu ka?',en:'Is the service charge included?'},
+  {jp:'お釣りはいりません',rom:'Otsuri wa irimasen',en:'Keep the change'},
+],
+'🥂 Toasts & Customs':[
+  {jp:'乾杯！',rom:'Kanpai!',en:'Cheers! (bottoms up)'},
+  {jp:'お疲れ様です',rom:'Otsukaresama desu',en:'Good work — casual toast at end of day'},
+  {jp:'どうぞ召し上がれ',rom:'Dōzo meshiagare',en:'Please help yourself / enjoy'},
+  {jp:'お腹いっぱいです',rom:'Onaka ippai desu',en:'I\'m full'},
+  {jp:'また来ます',rom:'Mata kimasu',en:'I\'ll come again'},
+  {jp:'美味しかったです',rom:'Oishikatta desu',en:'That was delicious'},
+  {jp:'先に失礼します',rom:'Saki ni shitsurei shimasu',en:'Excuse me for leaving first'},
+  {jp:'ごゆっくりどうぞ',rom:'Go-yukkuri dōzo',en:'Please take your time (said to guests)'},
+],
+'😋 Compliments & Reactions':[
+  {jp:'おいしい！',rom:'Oishii!',en:'Delicious!'},
+  {jp:'最高です！',rom:'Saikō desu!',en:'The best!'},
+  {jp:'絶品です！',rom:'Zeppin desu!',en:'Exquisite!'},
+  {jp:'サクサクしています',rom:'Sakusaku shite imasu',en:'It\'s crispy!'},
+  {jp:'とろとろです',rom:'Torotoro desu',en:'It\'s melt-in-your-mouth tender'},
+  {jp:'ふわふわです',rom:'Fuwafuwa desu',en:'It\'s fluffy / light'},
+  {jp:'もちもちです',rom:'Mochimochi desu',en:'It\'s chewy (pleasantly)'},
+  {jp:'出汁がよく効いています',rom:'Dashi ga yoku kiite imasu',en:'The dashi flavour comes through beautifully'},
+  {jp:'辛すぎます',rom:'Karasugimasu',en:'It\'s too spicy'},
+  {jp:'ちょうどいいです',rom:'Chōdo ii desu',en:'It\'s just right'},
+  {jp:'見た目もきれいですね',rom:'Mitame mo kirei desu ne',en:'It looks beautiful too'},
+  {jp:'また注文します',rom:'Mata chūmon shimasu',en:'I\'ll order this again'},
+],
+'🔢 Numbers & Quantities':[
+  {jp:'一（いち）',rom:'ichi',en:'One'},
+  {jp:'二（に）',rom:'ni',en:'Two'},
+  {jp:'三（さん）',rom:'san',en:'Three'},
+  {jp:'四（よん・し）',rom:'yon / shi',en:'Four'},
+  {jp:'五（ご）',rom:'go',en:'Five'},
+  {jp:'六（ろく）',rom:'roku',en:'Six'},
+  {jp:'七（なな・しち）',rom:'nana / shichi',en:'Seven'},
+  {jp:'八（はち）',rom:'hachi',en:'Eight'},
+  {jp:'九（きゅう）',rom:'kyū',en:'Nine'},
+  {jp:'十（じゅう）',rom:'jū',en:'Ten'},
+  {jp:'一つ',rom:'hitotsu',en:'One (counting things)'},
+  {jp:'二つ',rom:'futatsu',en:'Two (counting things)'},
+  {jp:'三つ',rom:'mittsu',en:'Three (counting things)'},
+  {jp:'一人',rom:'hitori',en:'One person'},
+  {jp:'二人',rom:'futari',en:'Two people'},
+  {jp:'一杯',rom:'ippai',en:'One cup / one glass'},
+  {jp:'一本',rom:'ippon',en:'One bottle / one long item'},
+  {jp:'一皿',rom:'hito-sara',en:'One plate'},
+],
+};
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const LS = 'jpMenu_v1';
+let S = {streak:0,lastDate:'',seenDates:{},qCorrect:0,qTotal:0,days:0,seenMenu:[],seenPhrases:[]};
+function loadS(){try{const r=localStorage.getItem(LS);if(r){const p=JSON.parse(r);S={...S,...p};}}catch(e){}}
+function saveS(){localStorage.setItem(LS,JSON.stringify(S));}
+
+// Streak
+(function(){
+  const today=new Date().toISOString().slice(0,10);
+  if(S.lastDate!==today){
+    const yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    S.streak=(S.lastDate===yest)?S.streak+1:1;
+    S.lastDate=today;S.days++;S.seenDates[today]=true;saveS();
+  }
+})();
+
+// ═══════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════
+function tab(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.querySelector('.content').scrollTop=0;
+  if(name==='menu')renderMenu();
+  if(name==='phrases')renderPhrases();
+  if(name==='progress')renderProgress();
+}
+
+// ═══════════════════════════════════════
+// SPEECH
+// ═══════════════════════════════════════
+function spk(text){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=0.82;
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(x=>x.lang==='ja-JP')||voices.find(x=>x.lang.startsWith('ja'));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+  // Track seen
+  if(!S.seenMenu.includes(text)){S.seenMenu.push(text);saveS();}
+}
+if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{});
+
+// ═══════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════
+let quizMode='meaning';
+let quizCurrent=null;
+let quizAnswered=false;
+
+function setQuizMode(mode,btn){
+  quizMode=mode;
+  document.querySelectorAll('.qmode').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  nextQuiz();
+}
+
+// Flatten all menu items for quiz pool
+function allItems(){
+  return MENU.flatMap(c=>c.items);
+}
+
+function nextQuiz(){
+  quizAnswered=false;
+  document.getElementById('qFb').textContent='';
+  document.querySelectorAll('.qopt').forEach(o=>{o.classList.remove('ok','no');});
+
+  const pool=allItems();
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  quizCurrent=q;
+
+  const charEl=document.getElementById('qChar');
+  const romEl=document.getElementById('qRom');
+  const promptEl=document.getElementById('qPrompt');
+
+  if(quizMode==='meaning'){
+    // Show Japanese — guess English
+    charEl.textContent=q.ch;
+    romEl.textContent=q.rom;
+    promptEl.textContent='What does this mean?';
+  } else if(quizMode==='reading'){
+    // Show English — guess Japanese
+    charEl.textContent=q.en;
+    charEl.style.fontSize='28px';
+    romEl.textContent='';
+    promptEl.textContent='How do you say this in Japanese?';
+  } else {
+    // Listen mode
+    charEl.textContent='🔊';
+    charEl.style.fontSize='80px';
+    romEl.textContent='';
+    promptEl.textContent='Listen and choose the correct meaning';
+    setTimeout(()=>spk(q.ch),300);
+  }
+
+  if(quizMode!=='reading'){
+    charEl.style.fontSize='';
+  }
+
+  // Build options
+  const wrong=pool.filter(x=>x.ch!==q.ch&&x.en!==q.en).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[...wrong,q].sort(()=>Math.random()-.5);
+  const el=document.getElementById('qOpts');
+  el.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='qopt';
+    if(quizMode==='reading'){
+      b.innerHTML='<span style="font-family:\'Noto Serif JP\',serif;font-size:18px">'+(o.ch)+'</span><br><span style="font-size:10px;color:var(--ink3)">'+o.rom+'</span>';
+    } else {
+      b.textContent=o.en;
+    }
+    b.onclick=()=>checkQuiz(o.ch===q.ch,b,q);
+    el.appendChild(b);
+  });
+}
+
+function checkQuiz(correct,btn,q){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  S.qTotal++;
+  document.querySelectorAll('.qopt').forEach(o=>o.onclick=null);
+  const fb=document.getElementById('qfb')||document.getElementById('qFb');
+  if(correct){
+    btn.classList.add('ok');
+    S.qCorrect++;
+    fb.textContent='✓ Correct!';
+    fb.style.color='#2e7d32';
+  } else {
+    btn.classList.add('no');
+    fb.textContent='✗ The answer was: '+q.en;
+    fb.style.color='var(--red)';
+    document.querySelectorAll('.qopt').forEach(o=>{
+      if(quizMode==='reading'){if(o.querySelector('span')&&o.querySelector('span').textContent===q.ch)o.classList.add('ok');}
+      else{if(o.textContent===q.en)o.classList.add('ok');}
+    });
+  }
+  saveS();
+  document.getElementById('qCorrect').textContent=S.qCorrect;
+  document.getElementById('qTotal').textContent=S.qTotal;
+  document.getElementById('sc').textContent=S.streak;
+  // Auto-advance after 1.4s
+  setTimeout(nextQuiz,1400);
+}
+
+function spkQuiz(){
+  if(quizCurrent)spk(quizCurrent.ch);
+}
+
+// ═══════════════════════════════════════
+// MENU
+// ═══════════════════════════════════════
+let activeCat='All';
+let menuRendered=false;
+
+function renderMenu(filter){
+  filter=(filter||'').toLowerCase();
+  const catTabsEl=document.getElementById('catTabs');
+  const grid=document.getElementById('menuGrid');
+
+  // Build cat tabs once
+  if(!menuRendered){
+    const allCats=['All',...MENU.map(c=>c.cat)];
+    catTabsEl.innerHTML='';
+    allCats.forEach(c=>{
+      const b=document.createElement('button');
+      b.className='ctab'+(c===activeCat?' on':'');
+      b.textContent=c;
+      b.onclick=()=>{activeCat=c;document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderMenu(document.getElementById('menuSearch').value);};
+      catTabsEl.appendChild(b);
+    });
+    menuRendered=true;
+  }
+
+  grid.innerHTML='';
+  let count=0;
+  MENU.forEach(cat=>{
+    if(activeCat!=='All'&&cat.cat!==activeCat)return;
+    cat.items.forEach(item=>{
+      const match=!filter||item.ch.includes(filter)||item.rom.toLowerCase().includes(filter)||item.en.toLowerCase().includes(filter)||(item.desc&&item.desc.toLowerCase().includes(filter));
+      if(!match)return;
+      count++;
+      const d=document.createElement('div');
+      d.className='mi';
+      const tag=item.tag?`<span class="mtag ${item.tag}">${{tv:'🌿 Veg',th:'🌶️ Spicy',tp:'⭐ Popular',ts:'🐟 Seafood'}[item.tag]}</span>`:'';
+      const safeJp=item.ch.replace(/'/g,"\\'");
+      d.innerHTML=`<div class="mchar">${item.ch}</div>
+        <div class="minfo">
+          <div class="mrom">${item.rom}</div>
+          <div class="men">${item.en}</div>
+          <div class="mdesc">${item.desc||''}${tag}</div>
+        </div>
+        <button class="mspk" onclick="event.stopPropagation();spk('${safeJp}')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        </button>`;
+      d.onclick=()=>spk(item.ch);
+      grid.appendChild(d);
+    });
+  });
+  document.getElementById('menuCount').textContent=count+' items';
+}
+
+function filterMenu(){renderMenu(document.getElementById('menuSearch').value);}
+
+// ═══════════════════════════════════════
+// PHRASES
+// ═══════════════════════════════════════
+let activePhrCat=Object.keys(PHRASES)[0];
+let phraseTabsRendered=false;
+
+function renderPhrases(){
+  const tabsEl=document.getElementById('phraseTabs');
+  const listEl=document.getElementById('phraseList');
+
+  if(!phraseTabsRendered){
+    Object.keys(PHRASES).forEach(cat=>{
+      const b=document.createElement('button');
+      b.className='ptab'+(cat===activePhrCat?' on':'');
+      b.textContent=cat;
+      b.onclick=()=>{
+        activePhrCat=cat;
+        document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');
+        renderPhraseList();
+      };
+      tabsEl.appendChild(b);
+    });
+    phraseTabsRendered=true;
+  }
+  renderPhraseList();
+}
+
+function renderPhraseList(){
+  const listEl=document.getElementById('phraseList');
+  listEl.innerHTML='';
+  (PHRASES[activePhrCat]||[]).forEach(p=>{
+    const d=document.createElement('div');
+    d.className='pcard';
+    const safeJp=p.jp.replace(/'/g,"\\'");
+    d.innerHTML=`<div class="pcn" onclick="spk('${safeJp}')">${p.jp}</div>
+      <div class="pdet">
+        <div class="prom">${p.rom}</div>
+        <div class="pen">${p.en}</div>
+      </div>
+      <button class="pspk" onclick="spk('${safeJp}')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      </button>`;
+    d.onclick=()=>spk(p.jp);
+    listEl.appendChild(d);
+    if(!S.seenPhrases.includes(p.jp)){S.seenPhrases.push(p.jp);saveS();}
+  });
+}
+
+// ═══════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════
+function renderProgress(){
+  const totalMenu=MENU.reduce((a,c)=>a+c.items.length,0);
+  const totalPhr=Object.values(PHRASES).reduce((a,c)=>a+c.length,0);
+  const seenM=S.seenMenu.length;
+  const seenP=S.seenPhrases.length;
+  const acc=S.qTotal>0?Math.round(S.qCorrect/S.qTotal*100)+'%':'—';
+  document.getElementById('pDays').textContent=S.days;
+  document.getElementById('pStreak').textContent=S.streak;
+  document.getElementById('pAcc').textContent=acc;
+  document.getElementById('pSeen').textContent=seenM;
+  document.getElementById('pMenuFrac').textContent=seenM+'/'+totalMenu;
+  document.getElementById('pMenuBar').style.width=(seenM/totalMenu*100)+'%';
+  document.getElementById('pPhrFrac').textContent=seenP+'/'+totalPhr;
+  document.getElementById('pPhrBar').style.width=(seenP/totalPhr*100)+'%';
+  document.getElementById('sc').textContent=S.streak;
+}
+
+function confirmReset(){
+  if(!confirm('Reset all progress?'))return;
+  localStorage.removeItem(LS);location.reload();
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(reg=>reg.unregister()));
+loadS();
+document.getElementById('sc').textContent=S.streak;
+renderMenu();
+</script>
+</body>
+</html>
