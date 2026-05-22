@@ -31,7 +31,7 @@ html,body{height:100%;overflow:hidden;background:var(--white);color:var(--ink);f
 header{background:var(--red);flex-shrink:0}
 .header-inner{max-width:900px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between}
 .hl{display:flex;align-items:center;gap:10px}
-.logo-circle{width:38px;height:38px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.logo-circle{width:44px;height:44px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .ht-title{font-family:'Noto Serif JP',serif;font-size:15px;font-weight:600;color:var(--white);letter-spacing:.04em}
 .ht-sub{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.12em;text-transform:uppercase;margin-top:1px}
 .streak-badge{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 11px;color:var(--white);font-size:12px}
@@ -143,7 +143,24 @@ nav::-webkit-scrollbar{display:none}
 <header>
   <div class="header-inner">
     <div class="hl">
-      <div class="logo-circle">🍣</div>
+      <div class="logo-circle">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- rice base -->
+          <ellipse cx="13" cy="16" rx="11" ry="5" fill="#f5f5f0" stroke="#ddd" stroke-width="0.8"/>
+          <!-- nori band -->
+          <rect x="2" y="13.5" width="22" height="3.5" rx="1" fill="#1a1a1a"/>
+          <!-- salmon slice -->
+          <ellipse cx="13" cy="13" rx="7.5" ry="3.2" fill="#E8845A"/>
+          <ellipse cx="13" cy="12.5" rx="7.5" ry="2.8" fill="#F4A67A"/>
+          <!-- salmon sheen -->
+          <ellipse cx="10.5" cy="11.8" rx="2.5" ry="1" fill="#FAC8A0" opacity="0.7"/>
+          <!-- wasabi dot -->
+          <circle cx="18.5" cy="11.5" r="1.8" fill="#7CB87A"/>
+          <!-- ginger slices -->
+          <ellipse cx="4.5" cy="10.5" rx="2.2" ry="1.2" fill="#F9C8C0" transform="rotate(-15 4.5 10.5)"/>
+          <ellipse cx="5.5" cy="9" rx="2" ry="1.1" fill="#F5B8B0" transform="rotate(-20 5.5 9)"/>
+        </svg>
+      </div>
       <div>
         <div class="ht-title">食 Menu Master</div>
         <div class="ht-sub">Japanese Restaurant Guide</div>
